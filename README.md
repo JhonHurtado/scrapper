@@ -4,7 +4,7 @@ Scraper full-stack que recopila **solo sitios públicos de patrimonio cultural y
 turístico** de los municipios de Colombia, tomados de **fuentes oficiales
 verificables** (alcaldías, gobernaciones, oficinas de turismo y datos.gov.co),
 con un dashboard de monitoreo en tiempo real. Su salida es el catálogo que carga
-`backend-cityscout-2.0` (`prisma/data/places.json` → `npm run seed:places`).
+`backend-N.N- ` (`prisma/data/places.json` → `npm run seed:places`).
 
 ---
 
@@ -203,7 +203,7 @@ python -m backend.scraper.official_scraper --sin-gobernaciones --sin-google
 | `GEO_MIN_NAME_SIMILARITY` | `0.6` | Coincidencia mínima de nombre al geocodificar |
 | `HTTP_HOST_DELAY_SECONDS` | `0.8` | Pausa entre peticiones a un mismo portal |
 | `RESPECT_ROBOTS_TXT` | `true` | Respetar robots.txt |
-| `HTTP_USER_AGENT` | `CityScout-Scraper/2.0 (+repo)` | Identificación ante portales y OSM |
+| `HTTP_USER_AGENT` | `N.N-Scraper/  (+repo)` | Identificación ante portales y OSM |
 
 ---
 
@@ -220,7 +220,7 @@ python -m backend.scraper.official_scraper --sin-gobernaciones --sin-google
 | `POST` | `/api/scrape/reset` | Volver a poner todos los municipios en pendiente |
 | `GET`  | `/api/scrape/status` | Estado (incluye `verifiedCount` y `legacyCount`) |
 | `GET`  | `/api/export/json` | `places.json` (todos los sitios oficiales) |
-| `GET`  | `/api/export/backend` | `places.json` con el formato de `backend-cityscout-2.0` |
+| `GET`  | `/api/export/backend` | `places.json` con el formato de `backend-N.N- ` |
 | `POST` | `/api/places/purge-legacy` | Borra lugares de la versión anterior (Google Maps sin fuente oficial) |
 | `GET`  | `/api/places?page=1&per_page=50` | Lista paginada |
 
@@ -276,13 +276,13 @@ Las pruebas no usan red: las fuentes oficiales se simulan con `httpx.MockTranspo
 
 ---
 
-## Exportar al backend (CityScout 2.0)
+## Exportar al backend (N.N  )
 
 ```bash
 .venv/bin/python -m backend.exporters.prisma_exporter        # macOS / Linux
 .venv\Scripts\python -m backend.exporters.prisma_exporter    # Windows
-cp output/prisma/places.json ../backend-cityscout-2.0/prisma/data/places.json
-cd ../backend-cityscout-2.0 && npm run seed:places
+cp output/prisma/places.json ../backend-N.N- /prisma/data/places.json
+cd ../backend-N.N-  && npm run seed:places
 ```
 
 `output/prisma/places.json` tiene el formato exacto que lee
